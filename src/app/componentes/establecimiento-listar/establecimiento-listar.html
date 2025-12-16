@@ -1,0 +1,93 @@
+<div class="mt-5">
+  <div class="card shadow-sm">
+    <div class="card-header bg-info text-white d-flex justify-content-between align-items-center">
+      <h3 class="mb-0">
+        <i class="bi bi-shop me-2"></i>
+        Establecimientos Registrados
+      </h3>
+      <span class="badge bg-light text-dark" *ngIf="!cargando">{{ establecimientos.length }}</span>
+    </div>
+
+    <div class="card-body">
+      <!-- Mensaje -->
+      <div *ngIf="mensaje" class="alert alert-{{ mensajeTipo }} alert-dismissible fade show" role="alert">
+        {{ mensaje }}
+        <button type="button" class="btn-close" (click)="mensaje = ''"></button>
+      </div>
+
+      <!-- Cargando -->
+      <div *ngIf="cargando" class="text-center">
+        <div class="spinner-border text-primary" role="status"></div>
+        <p>Cargando establecimientos...</p>
+      </div>
+
+      <!-- Tabla de Establecimientos -->
+      <div *ngIf="!cargando && establecimientos.length > 0" class="table-responsive">
+        <table class="table table-hover table-striped mb-0">
+          <thead class="table-light">
+            <tr>
+              <th scope="col"><i class="bi bi-building me-2"></i>Nombre</th>
+              <th scope="col"><i class="bi bi-geo-alt me-2"></i>Ubicación</th>
+              <th scope="col"><i class="bi bi-telephone me-2"></i>Teléfono</th>
+              <th scope="col"><i class="bi bi-envelope me-2"></i>Email</th>
+              <th scope="col"><i class="bi bi-clock me-2"></i>Horario</th>
+              <th scope="col"><i class="bi bi-calendar-event me-2"></i>Fecha</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let establecimiento of establecimientos">
+              <td class="fw-bold text-primary">{{ establecimiento.nombre }}</td>
+              <td>{{ establecimiento.ubicacion }}</td>
+              <td><a [href]="'tel:' + establecimiento.telefono">{{ establecimiento.telefono }}</a></td>
+              <td><a [href]="'mailto:' + establecimiento.email">{{ establecimiento.email }}</a></td>
+              <td>{{ establecimiento.horario }}</td>
+              <td><small>{{ establecimiento.fechaRegistro | date: 'dd/MM/yyyy HH:mm' }}</small></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Tarjetas como alternativa visual -->
+      <div *ngIf="!cargando && establecimientos.length > 0" class="row row-cols-1 row-cols-md-2 g-3 mt-4">
+        <div class="col" *ngFor="let establecimiento of establecimientos">
+          <div class="card h-100 shadow-sm border-info">
+            <div class="card-header bg-info text-white">
+              <h5 class="mb-0">
+                <i class="bi bi-building me-2"></i>
+                {{ establecimiento.nombre }}
+              </h5>
+            </div>
+            <div class="card-body">
+              <p class="mb-2">
+                <strong><i class="bi bi-geo-alt me-2"></i>Ubicación:</strong>
+                {{ establecimiento.ubicacion }}
+              </p>
+              <p class="mb-2">
+                <strong><i class="bi bi-telephone me-2"></i>Teléfono:</strong>
+                <a [href]="'tel:' + establecimiento.telefono">{{ establecimiento.telefono }}</a>
+              </p>
+              <p class="mb-2">
+                <strong><i class="bi bi-envelope me-2"></i>Email:</strong>
+                <a [href]="'mailto:' + establecimiento.email">{{ establecimiento.email }}</a>
+              </p>
+              <p class="mb-0">
+                <strong><i class="bi bi-clock me-2"></i>Horario:</strong>
+                {{ establecimiento.horario }}
+              </p>
+            </div>
+            <div class="card-footer text-muted small">
+              <i class="bi bi-calendar-event me-1"></i>
+              Registrado: {{ establecimiento.fechaRegistro | date: 'dd/MM/yyyy HH:mm' }}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sin Establecimientos -->
+      <div *ngIf="!cargando && establecimientos.length === 0" class="alert alert-info text-center mb-0">
+        <i class="bi bi-info-circle me-2"></i>
+        No hay establecimientos registrados aún.
+      </div>
+    </div>
+  </div>
+</div>

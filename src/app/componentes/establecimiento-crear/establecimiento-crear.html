@@ -1,0 +1,106 @@
+<div class="card shadow-sm mb-4">
+  <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+    <h4 class="mb-0">
+      <i class="bi bi-building me-2"></i>
+      Registrar Establecimiento
+    </h4>
+    <button type="button" class="btn btn-sm btn-light" (click)="limpiarTodo()" title="Limpiar todo">
+      <i class="bi bi-arrow-counterclockwise"></i>
+    </button>
+  </div>
+  <div class="card-body">
+    <!-- Mensaje -->
+    <div *ngIf="mensaje" class="alert alert-{{ mensajeTipo }} alert-dismissible fade show" role="alert">
+      {{ mensaje }}
+      <button type="button" class="btn-close" (click)="mensaje = ''"></button>
+    </div>
+
+    <!-- Formulario -->
+    <form [formGroup]="formulario" (ngSubmit)="registrarEstablecimiento()">
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label for="nombre" class="form-label">Nombre del Establecimiento</label>
+          <input
+            type="text"
+            class="form-control"
+            id="nombre"
+            formControlName="nombre"
+            placeholder="Ej: Cicloestación Central"
+          />
+          <small class="text-danger" *ngIf="formulario.get('nombre')?.invalid && formulario.get('nombre')?.touched">
+            El nombre debe tener al menos 3 caracteres.
+          </small>
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label for="ubicacion" class="form-label">Ubicación</label>
+          <input
+            type="text"
+            class="form-control"
+            id="ubicacion"
+            formControlName="ubicacion"
+            placeholder="Ej: Calle Principal 123, Piso 2"
+          />
+          <small class="text-danger" *ngIf="formulario.get('ubicacion')?.invalid && formulario.get('ubicacion')?.touched">
+            La ubicación debe tener al menos 5 caracteres.
+          </small>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label for="telefono" class="form-label">Teléfono</label>
+          <input
+            type="text"
+            class="form-control"
+            id="telefono"
+            formControlName="telefono"
+            placeholder="Ej: +56 9 1234 5678"
+          />
+          <small class="text-danger" *ngIf="formulario.get('telefono')?.invalid && formulario.get('telefono')?.touched">
+            El teléfono debe ser válido.
+          </small>
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label for="email" class="form-label">Email</label>
+          <input
+            type="email"
+            class="form-control"
+            id="email"
+            formControlName="email"
+            placeholder="Ej: contacto@establecimiento.com"
+          />
+          <small class="text-danger" *ngIf="formulario.get('email')?.invalid && formulario.get('email')?.touched">
+            Ingresa un email válido.
+          </small>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="horario" class="form-label">Horario de Atención</label>
+        <input
+          type="text"
+          class="form-control"
+          id="horario"
+          formControlName="horario"
+          placeholder="Ej: Lunes a Viernes 8:00 - 18:00"
+        />
+        <small class="text-danger" *ngIf="formulario.get('horario')?.invalid && formulario.get('horario')?.touched">
+          El horario es requerido.
+        </small>
+      </div>
+
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-success" [disabled]="cargando">
+          <i class="bi bi-check-circle me-2"></i>
+          {{ cargando ? 'Registrando...' : 'Registrar' }}
+        </button>
+        <button type="button" class="btn btn-secondary" (click)="limpiar()" [disabled]="cargando">
+          <i class="bi bi-arrow-counterclockwise me-2"></i>
+          Limpiar
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
